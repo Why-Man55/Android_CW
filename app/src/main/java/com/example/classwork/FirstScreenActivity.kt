@@ -16,8 +16,6 @@ class FirstScreenActivity : ComponentActivity() {
 
         val prefsStorage = PrefsStorage(this)
 
-        prefsStorage.resetOnboarding()
-
         setContent {
             var isFirstLaunch by remember {
                 mutableStateOf(prefsStorage.isFirstLaunch())
