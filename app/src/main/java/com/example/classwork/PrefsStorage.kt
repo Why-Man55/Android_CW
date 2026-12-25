@@ -40,4 +40,10 @@ class PrefsStorage(context: Context) {
             putString(PrefsConfig.KEY_SORT_TYPE, sortType.name)
         }
     }
+
+    fun resetOnboarding() {
+        prefs.edit {
+            putBoolean(PrefsConfig.KEY_IS_FIRST_LAUNCH, true)
+        }
+    }
 }

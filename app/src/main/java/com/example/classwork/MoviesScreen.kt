@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -27,7 +29,12 @@ fun Movies(
 ) {
     var showSortSheet by remember { mutableStateOf(false) }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .navigationBarsPadding()
+    ) {
         LazyColumn(modifier = Modifier.fillMaxSize()) {
             items(movies, key = { it.id }) { movie ->
                 Text("${movie.id}. ${movie.title} (${movie.releaseDate})")
@@ -41,6 +48,7 @@ fun Movies(
             Text("Сорт")
         }
     }
+
 
     if (showSortSheet) {
         ModalBottomSheet(
